@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal, TextRotator, Counter, FloatingOrb, MagneticButton } from "./animations";
 
 export function Hero() {
@@ -166,28 +167,14 @@ export function Hero() {
                   background: "linear-gradient(145deg, var(--sand), var(--warm-tan))",
                 }}
               >
-                {/* Abstract botanical svg */}
-                <svg width="200" height="200" viewBox="0 0 200 200" style={{ opacity: 0.15 }}>
-                  <circle cx="100" cy="100" r="80" fill="none" stroke="var(--terracotta)" strokeWidth="0.5" />
-                  <circle cx="100" cy="100" r="60" fill="none" stroke="var(--terracotta)" strokeWidth="0.5" />
-                  <circle cx="100" cy="100" r="40" fill="none" stroke="var(--terracotta)" strokeWidth="0.5" />
-                  <line x1="100" y1="20" x2="100" y2="180" stroke="var(--terracotta)" strokeWidth="0.5" />
-                  <line x1="20" y1="100" x2="180" y2="100" stroke="var(--terracotta)" strokeWidth="0.5" />
-                  <path d="M 60 40 Q 100 80 140 40" fill="none" stroke="var(--caramel)" strokeWidth="1" />
-                  <path d="M 60 160 Q 100 120 140 160" fill="none" stroke="var(--caramel)" strokeWidth="1" />
-                </svg>
-                <p
-                  className="mt-5"
-                  style={{
-                    fontFamily: "var(--font-cormorant), 'Cormorant Garamond', serif",
-                    fontSize: "16px",
-                    color: "var(--terracotta)",
-                    fontStyle: "italic",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  Professional Headshot
-                </p>
+                <Image
+                  src="/kenia-headshot.jpg"
+                  alt="Kenia Cruz - Beauty & CPG Consultant"
+                  fill
+                  className="object-cover object-top rounded-xl"
+                  priority
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
               </div>
               {/* Floating accent card */}
               <div
