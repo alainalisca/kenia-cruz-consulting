@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #F5EDE4;
+  --sand: #E8DDD0;
+  --warm-tan: #D4C4AF;
+  --caramel: #C4956A;
+  --terracotta: #B87352;
+  --espresso: #3D3024;
+  --olive: #6B7358;
+  --sage: #9BA68C;
+  --charcoal: #2A2420;
+  --warm-white: #FDFAF6;
+  --muted: #8B7D6F;
+  --muted-light: #6B5D50;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--espresso);
+  background: var(--warm-white);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--caramel);
+  color: var(--warm-white);
+}
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--warm-tan); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--caramel); }
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-30px); }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0,0); }
+  10% { transform: translate(-2%,-2%); }
+  20% { transform: translate(2%,2%); }
+  30% { transform: translate(-1%,1%); }
+  40% { transform: translate(1%,-1%); }
+  50% { transform: translate(-2%,2%); }
+  60% { transform: translate(2%,-2%); }
+  70% { transform: translate(-1%,-1%); }
+  80% { transform: translate(1%,1%); }
+  90% { transform: translate(-2%,1%); }
+}
+
+@keyframes heroLine {
+  from { width: 0; }
+  to { width: 80px; }
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 30s linear infinite;
+  white-space: nowrap;
+}
+
+.float-anim {
+  animation: float 2s ease-in-out infinite alternate;
+}
